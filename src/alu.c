@@ -5,7 +5,6 @@
 
 uint32_t registers[8] = {[0]=0, [1]=0, [2]=0, [3]=0, [4]=0, [5]=0, [6]=0, [7]=0};
 
-
 uint32_t ALU(int arg, uint32_t src1, uint32_t src2) {
 
     uint32_t output = 0;
@@ -32,12 +31,20 @@ uint32_t ALU(int arg, uint32_t src1, uint32_t src2) {
                 output = shift | fill;
                 break;
             }
-        case 10:/*CMP*/ 
-            if (argB == argA) {output = 1;}
-            else if ((argA >> 31) == 0) {if (argA < argB) {output = 2;} else {output = 0;};}
-            else {if (argA < argB) {output = 3;} else {output = 0;};};
-            /*TODO: store output in flags register for jumps on comparison*/
-            /*TODO: rest of comparisons and encoding rules*/
+        case 10:/*CMP*/
+            int32_t signed_argA = argA;
+            int32_t signed_arbB = argB;
+            _Bool unsigned_less = argA < argB;
+            _Bool signed_less = signed_argA < signed_arbB; 
+            if (argA > argB) {output = 0;}
+            else if (argA == argB) {output = 1;}
+            else {
+                if ((unsigned_less && signed_less) == 1) {
+                    output = 6;
+                }
+                else if (signed_less == 1) {output = 4;}
+                else {output = 2;};
+            };
             break;              
     };
 
@@ -45,5 +52,12 @@ uint32_t ALU(int arg, uint32_t src1, uint32_t src2) {
 }
 
 int main(void) {
+    registers[0] = 0x80000000;
+    registers[1] = 1;
+    registers[2] = 32;
+    registers[3] = 33;
 
+    printf("Output 1:%08" PRIx32 "\n", ALU(9,0,1));
+    printf("Output 2:%08" PRIx32 "\n", ALU(9,0,2));
+    printf("Output 3:%08" PRIx32 "\n", ALU(9,0,3));
 };
