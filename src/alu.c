@@ -32,19 +32,12 @@ uint32_t ALU(int arg, uint32_t src1, uint32_t src2) {
                 break;
             }
         case 10:/*CMP*/
-            int32_t signed_argA = argA;
-            int32_t signed_arbB = argB;
-            _Bool unsigned_less = argA < argB;
-            _Bool signed_less = signed_argA < signed_arbB; 
-            if ((argA > argB) & (signed_less == 0)) {output = 0;}
-            else if (argA == argB) {output = 1;}
-            else {
-                if ((unsigned_less && signed_less) == 1) {
-                    output = 6;
-                }
-                else if (signed_less == 1) {output = 4;}
-                else {output = 2;};
-            };
+            uint32_t equal = argA == argB;
+            uint32_t low = (argA < argB) << 1;
+            int32_t argAs = argA;
+            int32_t argBs = argB;
+            uint32_t less = (argAs < argBs) << 2;
+            output = equal | low | less;
             break;              
     };
 
