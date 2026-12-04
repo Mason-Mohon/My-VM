@@ -36,7 +36,7 @@ uint32_t ALU(int arg, uint32_t src1, uint32_t src2) {
             int32_t signed_arbB = argB;
             _Bool unsigned_less = argA < argB;
             _Bool signed_less = signed_argA < signed_arbB; 
-            if (argA > argB) {output = 0;}
+            if ((argA > argB) & (signed_less == 0)) {output = 0;}
             else if (argA == argB) {output = 1;}
             else {
                 if ((unsigned_less && signed_less) == 1) {
@@ -60,4 +60,14 @@ int main(void) {
     printf("Output 1:%08" PRIx32 "\n", ALU(9,0,1));
     printf("Output 2:%08" PRIx32 "\n", ALU(9,0,2));
     printf("Output 3:%08" PRIx32 "\n", ALU(9,0,3));
+
+    /*CMP stress test*/
+    registers[4] = 0xFFFFFFFF;
+    printf("Equal CMP:%08" PRIx32 "\n", ALU(10,1,1));
+    printf("Two small positives 1 CMP:%08" PRIx32 "\n", ALU(10,2,3));
+    printf("Two small positives 2 CMP:%08" PRIx32 "\n", ALU(10,3,2));
+    printf("Two negatives 1 CMP:%08" PRIx32 "\n", ALU(10,0,4));
+    printf("Two negatives 2 CMP:%08" PRIx32 "\n", ALU(10,4,0));
+    printf("Neg and Pos 1 CMP:%08" PRIx32 "\n", ALU(10, 4, 1));
+    printf("Neg and Pos 1 CMP:%08" PRIx32 "\n", ALU(10, 1, 4));
 };
