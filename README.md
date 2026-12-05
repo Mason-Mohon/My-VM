@@ -1,4 +1,4 @@
-Primarily human-written C project implementing a VM of the CPUs I built in Turing Complete*
+Human-written C project implementing a VM of the CPUs I built in Turing Complete*
 
 Includes
 
