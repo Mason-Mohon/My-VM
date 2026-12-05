@@ -56,11 +56,11 @@ int main(void) {
 
     /*CMP stress test*/
     registers[4] = 0xFFFFFFFF;
-    printf("Equal CMP:%08" PRIx32 "\n", ALU(10,1,1));
-    printf("Two small positives 1 CMP:%08" PRIx32 "\n", ALU(10,2,3));
-    printf("Two small positives 2 CMP:%08" PRIx32 "\n", ALU(10,3,2));
-    printf("Two negatives 1 CMP:%08" PRIx32 "\n", ALU(10,0,4));
-    printf("Two negatives 2 CMP:%08" PRIx32 "\n", ALU(10,4,0));
-    printf("Neg and Pos 1 CMP:%08" PRIx32 "\n", ALU(10, 4, 1));
-    printf("Neg and Pos 1 CMP:%08" PRIx32 "\n", ALU(10, 1, 4));
+    printf("Equal CMP, output 1:%08" PRIx32 "\n", ALU(10,1,1));
+    printf("Two small positives 1 CMP, output 6:%08" PRIx32 "\n", ALU(10,2,3));
+    printf("Two small positives 2 CMP, output 0:%08" PRIx32 "\n", ALU(10,3,2));
+    printf("Two negatives 1 CMP, output 6:%08" PRIx32 "\n", ALU(10,0,4));
+    printf("Two negatives 2 CMP, output 0:%08" PRIx32 "\n", ALU(10,4,0));
+    printf("Neg and Pos 1 CMP, output 4:%08" PRIx32 "\n", ALU(10, 4, 1));
+    printf("Neg and Pos 1 CMP, output 2:%08" PRIx32 "\n", ALU(10, 1, 4));
 };
