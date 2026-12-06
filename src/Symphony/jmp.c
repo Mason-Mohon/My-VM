@@ -33,22 +33,16 @@ struct decoded_instruction {
 };
 
 uint32_t jumpCondition(uint32_t opcode) {
-    uint32_t jump = 0;
-    /* je opcode: 0001 # Jumps to %a if the values were equal (reading results from 'flags'). */
-    /* jne opcode: 1001 # Jumps to %a if the values were not equal (reading results from 'flags'). */
-    /* jb opcode: 0010 # Jumps to %a if the first value was below (unsigned) the second (reading results from 'flags'). */
-    /* jae opcode: 1010 # Jumps to %a if the first value was above (unsigned) or equal to the second (reading results from 'flags').*/
-    /* jbe opcode: 0011 # Jumps to %a if the First value was below (unsigned) or equal to the second (reading results from 'flags'). */
-    /* ja opcode: 1011 # Jumps to %a if the first value was above (unsigned) the second (reading results from 'flags'). */
-    /* jl opcode: 0100 # Jumps to %a if the first value was less (signed) than the second (reading results from 'flags'). */
-    /* jge opcode: 1100 # Jumps to %a if the first value was greater (signed) or equal to the second (reading results from 'flags'). */
-    /* jle opcode: 0101 # Jumps to %a if the first value was less (signed) or equal to the second (reading results from 'flags'). */
-    /* jg opcode: 1101  # Jumps to %a if the first value was greater (signed) than the second (reading results from 'flags'). */
-    
-    
+    _Bool jump = 0;
+    uint32_t flag = registers[15];
+    jump = (opcode & 0x7) & flag;
+    if ((opcode >> 3) == 1) {jump = !jump;};
     return jump;
 };
 
 int main(void) {
-
+    registers[15] = 1;
+    printf("JNE Test:%08" PRIx32 "\n", jumpCondition(9));
+    registers[15] = 8;
+    printf("JMP Test:%08" PRIx32 "\n", jumpCondition(8));
 }
