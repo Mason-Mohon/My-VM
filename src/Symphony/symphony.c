@@ -31,6 +31,13 @@ struct decoded_instruction {
     uint32_t imm_val;
 };
 
+uint32_t count = 0;
+uint32_t counter(uint32_t value, _Bool overwrite) {
+    if (overwrite == 0) {count = value;}
+    else {count += 4;};
+    return 0;
+};
+
 struct decoded_instruction decode(uint32_t instruction_32) {
     /* 
     0MM0OOOO DDDDAAAA 0000BBBB 00000000 
@@ -69,8 +76,8 @@ uint32_t ALU(int arg, uint32_t src1, uint32_t src2) {
         case 4: /*ADD*/ output = argA + argB; break;
         case 5: /*SUB*/ output = argA - argB; break;
         case 6: /*XOR*/ output = argA ^ argB; break;  
-        case 7: /*LSL*/ output = argA << (argB); break;
-        case 8: /*LSR*/ output = argA >> (argB); break;
+        case 7: /*LSL*/ output = argA << (argB % 32); break;
+        case 8: /*LSR*/ output = argA >> (argB % 32); break;
         case 9: /*ASR*/ 
             if ((argB % 32) == 0) {output = argA; break;}
             else {
@@ -101,4 +108,10 @@ uint32_t jumpCondition(uint32_t opcode) {
     return jump;
 };
 
-int main(void) {}
+int main(void) {
+    uint32_t program[0] = {};
+
+    for (init-statement; condition; inc-expression) {
+    
+    }
+};
