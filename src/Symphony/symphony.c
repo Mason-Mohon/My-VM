@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdint.h>
 #include <sys/types.h>
+#include <inttypes.h>
 
 uint32_t registers[16] = {
     [0]=0, /*zr*/ 
@@ -112,7 +113,6 @@ int main(void) {
         [1]=0x02000100 // out r1
     };
     uint32_t programLength = sizeof(program);
-
 
     while ((count / 4) < programLength / 8) {
         uint32_t fetch = program[count / 4];
