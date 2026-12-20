@@ -33,7 +33,7 @@ struct decoded_instruction {
 
 uint32_t count = 0;
 uint32_t counter(uint32_t value, _Bool overwrite) {
-    if (overwrite == 0) {count = value;}
+    if (overwrite == 1) {count = value;}
     else {count += 4;};
     return 0;
 };
@@ -109,9 +109,31 @@ uint32_t jumpCondition(uint32_t opcode) {
 };
 
 int main(void) {
-    uint32_t program[0] = {};
+    uint32_t program[2] = {
+        [0]=0x3110002A, // mov r1, 42
+        [1]=0x02000100 // out r1
+    };
+    uint32_t programLength = sizeof(program);
 
-    for (init-statement; condition; inc-expression) {
-    
+
+    while ((count / 4) < programLength / 8) {
+        uint32_t fetch = program[count / 4];
+        struct decoded_instruction instruction = decode(fetch);
+        uint32_t busA = instruction.regA;
+        uint32_t busB = instruction.regB;
+        switch (instruction.mode) {
+            case 0: 
+                counter(0, 0); 
+                break;
+            case 1: 
+                ALU(instruction.opcode, busA, busB); 
+                counter(0, 0); 
+                break;
+            case 2: 
+                uint32_t jump = jumpCondition(instruction.opcode); 
+                if (jump != 0) {counter(busB, 1);}
+                else {counter(0, 0);};
+                break;
+        };
     }
 };
