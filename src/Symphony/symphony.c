@@ -64,10 +64,8 @@ struct decoded_instruction decode(uint32_t instruction_32) {
     return instruction;
 }
 
-uint32_t ALU(int arg, uint32_t src1, uint32_t src2) {
+uint32_t ALU(int arg, uint32_t argA, uint32_t argB) {
     uint32_t output = 0;
-    uint32_t argA = registers[src1];
-    uint32_t argB = registers[src2];
     switch (arg) {
         case 0: /*NAND*/uint32_t nand = argA & argB; output = ~nand; break;
         case 1: /*OR*/  output = argA | argB; break;
@@ -120,13 +118,20 @@ int main(void) {
         uint32_t fetch = program[count / 4];
         struct decoded_instruction instruction = decode(fetch);
         uint32_t busA = instruction.regA;
-        uint32_t busB = instruction.regB;
+        uint32_t busB = 0;
+        if (instruction.is_imm == 1) {
+            uint32_t busB = instruction.imm_val;
+        }
+        else {
+            uint32_t busB = instruction.regB;
+        };
         switch (instruction.mode) {
             case 0: 
+                printf("Output:%08" PRIx32 "\n", busB);
                 counter(0, 0); 
                 break;
             case 1: 
-                ALU(instruction.opcode, busA, busB); 
+                registers[instruction.dest] = ALU(instruction.opcode, busA, busB); 
                 counter(0, 0); 
                 break;
             case 2: 
